@@ -1,0 +1,64 @@
+===== Arithmetic Triplets with a Unique Middle =====
+A temperature logger records one integer reading each minute. An analyst wants to find intervals in which the logger recorded the temperature halfway between the two endpoint readings exactly once.
+Given the readings [b]A[1][/b] through [b]A[N][/b] in time order, count the triples of minutes ([b]i[/b], [b]j[/b], [b]k[/b]) with 1 &le; [b]i[/b] &lt; [b]j[/b] &lt; [b]k[/b] &le; [b]N[/b] that satisfy both rules.[ol][li][b]A&#91;i&#93;[/b] + [b]A&#91;k&#93;[/b] = 2 * [b]A&#91;j&#93;[/b].[/li][li]Minute [b]j[/b] is the only minute from [b]i[/b] through [b]k[/b], inclusive, with reading [b]A&#91;j&#93;[/b].[/li][/ol]
+Count each choice of minutes separately. The gaps between the chosen minutes may differ.
+
+[b]Input Format:[/b]
+The first line contains the integer [b]N[/b].
+The second line contains [b]N[/b] space-separated integers [b]A[1][/b], [b]A[2][/b], ..., [b]A[N][/b].
+[b]The input format will be read from the STDIN by the candidate.[/b]
+
+[b]Output Format:[/b]
+Print one integer giving the number of qualifying index triplets.
+[b]The output will be matched to the candidate&#39;s output printed on the STDOUT.[/b]
+
+[b]Constraints:[/b][ul][li]1 &le; [b]N[/b] &le; 3,000[/li][li]&minus;10[sup]9[/sup] &le; [b]A&#91;t&#93;[/b] &le; 10[sup]9[/sup] for 1 &le; [b]t[/b] &le; [b]N[/b].[/li][/ul]
+[b]Example:[/b]
+[b]Input:[/b]
+5
+1 3 5 7 9
+[b]Output:[/b]
+4
+[b]Explanation:[/b]
+The four valid index triples are (1, 2, 3), (1, 3, 5), (2, 3, 4), and (3, 4, 5). Each middle value occurs once in its interval.
+[b]Sample Input[/b]
+5
+0 2 4 2 0
+[b]Sample Output[/b]
+2
+
+
+===== Gallery Displays =====
+A museum has [b]N[/b] galleries connected by [b]N[/b]&minus;1 two-way corridors that form a tree. It plans one tour between every pair of distinct galleries. Each tour follows the unique path between them, visiting no gallery more than once and including both endpoints. A tour and its reverse are counted only once.
+The museum has [b]N[/b] displays with positive integer appeal values [b]A1[/b], [b]A2[/b], ..., [b]AN[/b]. You may arrange the displays among the galleries in any order, placing exactly one display in each gallery and using every display once. Appeal values may repeat.
+A tour&#39;s score is the sum of the appeal values of the displays along its path. Find the maximum possible total score across all tours.
+
+[b]Input Format:[/b]
+The first line contains an integer [b]N[/b], the number of galleries.
+The second line contains [b]N[/b] space-separated integers [b]A1[/b], [b]A2[/b], ..., [b]AN[/b], the appeal values of the displays.
+Each of the next [b]N[/b]&minus;1 lines contains two space-separated integers [b]u[/b] and [b]v[/b], indicating a two-way corridor between galleries [b]u[/b] and [b]v[/b]. The galleries are numbered 1 through [b]N[/b], and the corridors form a tree.
+[b]The input format will be read from the STDIN by the candidate.[/b]
+
+[b]Output Format:[/b]
+Print one integer: the maximum possible total score across all tours.
+[b]The output will be matched to the candidate&#39;s output printed on the STDOUT.[/b]
+
+[b]Constraints:[/b][ul][li]1 &le; [b]N[/b] &le; 200000[/li][li]1 &le; [b]Ai[/b] &le; 10[sup]9[/sup] for 1 &le; [b]i[/b] &le; [b]N[/b][/li][li]1 &le; [b]u[/b], [b]v[/b] &le; [b]N[/b] and [b]u[/b] &ne; [b]v[/b][/li][li]The [b]N[/b]&minus;1 corridors form an undirected tree.[/li][/ul]
+[b]Example:[/b]
+[b]Input:[/b]
+3
+1 2 4
+1 2
+2 3
+[b]Output:[/b]
+18
+[b]Explanation:[/b]
+Gallery 2 lies on 3 tours; galleries 1 and 3 each lie on 2. Place the display with appeal 4 in gallery 2, where it contributes most often, and the displays with appeals 1 and 2 in galleries 1 and 3. The maximum total score is 2 * 1 + 3 * 4 + 2 * 2 = [b]18.[/b]
+[b]Sample Input[/b]
+4
+3 1 2 5
+1 2
+1 3
+1 4
+[b]Sample Output[/b]
+48
