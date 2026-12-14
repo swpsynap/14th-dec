@@ -1,0 +1,204 @@
+===== Rough Road Surcharge =====
+A courier must deliver a parcel from depot 1 to depot [b]N[/b]. There are [b]N[/b] depots and [b]M[/b] one-way roads. Each road is smooth or rough and has a base toll. When the courier takes a rough road immediately after another rough road, that traversal costs twice its base toll. Every other traversal, including the first, costs its base toll.
+Find the least total toll the courier can pay to reach depot [b]N[/b]. The courier may use a depot or road more than once. If the delivery is impossible, print &minus;1.
+[b]Note:[/b][ul][li]There may be multiple roads from one depot to another or a road from a depot to itself.[/li][/ul]
+[b]Input Format:[/b]
+The first line contains two space-separated integers, [b]N[/b] and [b]M[/b], the numbers of depots and roads.
+The next [b]M[/b] lines each contain four space-separated integers [b]u[/b], [b]v[/b], [b]c[/b], and [b]r[/b], describing a road from [b]u[/b] to [b]v[/b] with base toll [b]c[/b]. The value [b]r[/b] is 0 for a smooth road and 1 for a rough road.
+[b]The input format will be read from the STDIN by the candidate.[/b]
+
+[b]Output Format:[/b]
+Print one integer, the minimum total toll, or &minus;1 if depot [b]N[/b] is unreachable.
+[b]The output will be matched to the candidate&#39;s output printed on the STDOUT.[/b]
+
+[b]Constraints:[/b][ul][li]2 &le; [b]N[/b] &le; 200,000[/li][li]0 &le; [b]M[/b] &le; 200,000[/li][li]1 &le; [b]u[/b], [b]v[/b] &le; [b]N[/b][/li][li]1 &le; [b]c[/b] &le; 10[sup]9[/sup][/li][li][b]r[/b] &isin; {0, 1}[/li][li]A finite answer fits in a signed 64-bit integer.[/li][/ul]
+[b]Example:[/b]
+[b]Input:[/b]
+4 4
+1 2 2 1
+2 4 3 1
+1 3 4 0
+3 4 3 1
+[b]Output:[/b]
+7
+[b]Explanation:[/b]
+Through depot 2, the courier pays 2 for the first rough road and 2 * 3 = 6 for the next one, totaling 8. Through depot 3, the courier pays 4 for the smooth road and 3 for the rough road, totaling [b]7.[/b] Of the two routes to depot 4, the route through depot 3 costs less.
+[b]Sample Input[/b]
+3 3
+1 2 2 1
+2 2 1 0
+2 3 5 1
+[b]Sample Output[/b]
+8
+
+
+===== Shortest Removal Block =====
+A technician is checking a cable network with [b]N[/b] stations labeled 1 through [b]N[/b]. An array [b]A[/b] lists the cables: cable [b]i[/b] connects stations [b]i[/b] and [b]Ai[/b]. Each entry represents a separate undirected cable, even when two cables connect the same stations.
+The technician must remove all cables in one nonempty consecutive block of array indices. Find the minimum number to remove so that no cycle remains.
+A cable connecting a station to itself and two parallel cables count as cycles. Stations may become disconnected or isolated, and removing all [b]N[/b] cables is allowed.
+
+[b]Input Format:[/b]
+The first line contains the integer [b]N[/b], the number of vertices and edge instances.
+The second line contains [b]N[/b] space-separated integers [b]A1[/b], [b]A2[/b], ..., [b]AN[/b]. For each [b]i[/b] from 1 through [b]N[/b], edge [b]i[/b] joins vertex [b]i[/b] to vertex [b]Ai[/b].
+[b]The input format will be read from the STDIN by the candidate.[/b]
+
+[b]Output Format:[/b]
+Print one integer: the minimum number of consecutive edge indices to remove so that the remaining graph is a forest.
+[b]The output will be matched to the candidate&#39;s output printed on the STDOUT.[/b]
+
+[b]Constraints:[/b][ul][li]3 &le; [b]N[/b] &le; 2000[/li][li]1 &le; [b]Ai[/b] &le; [b]N[/b] for every [b]i[/b] from 1 through [b]N[/b][/li][/ul]
+[b]Example:[/b]
+[b]Input:[/b]
+3
+2 1 2
+[b]Output:[/b]
+1
+[b]Explanation:[/b]
+The technician removes cable 1. Cable 2 joins stations 2 and 1, and cable 3 joins stations 3 and 2; these form a path with no cycles. A nonempty block contains at least one cable, so the minimum number to remove is [b]1.[/b]
+[b]Sample Input[/b]
+4
+2 2 3 3
+[b]Sample Output]
+2
+
+
+
+===== Sole Triangle Claims =====
+You are given a simple undirected graph with [b]N[/b] vertices and [b]M[/b] edges. A triangle is a set of three distinct vertices joined by all three possible edges. The support of an edge is the number of triangles containing it.
+Each triangle compares the supports of its three edges. If exactly one edge has the smallest support, the triangle claims that edge. If two or three edges tie for smallest support, the triangle makes no claim. Compute all supports in the original graph before assigning any claims.
+Count the triangles that claim an edge and are the only triangle to claim that edge.
+
+[b]Input Format:[/b]
+The first line contains two integers [b]N[/b] and [b]M[/b], the numbers of vertices and edges.
+Each of the next [b]M[/b] lines contains two integers [b]u[/b] and [b]v[/b] describing an undirected edge. Vertices are numbered from 1 to [b]N[/b]. The graph has no self-loops or duplicate edges and may be disconnected.
+[b]The input format will be read from the STDIN by the candidate.[/b]
+
+[b]Output Format:[/b]
+Print one integer giving the number of qualifying triangles.
+[b]The output will be matched to the candidate&#39;s output printed on the STDOUT.[/b]
+
+[b]Constraints:[/b][ul][li]1 &le; [b]N[/b] &le; 200000[/li][li]0 &le; [b]M[/b] &le; min(200000, [b]N[/b]([b]N[/b]&minus;1)/2)[/li][li]1 &le; [b]u[/b], [b]v[/b] &le; [b]N[/b][/li][/ul]
+[b]Example:[/b]
+[b]Input:[/b]
+5 7
+1 2
+1 3
+2 3
+1 4
+3 4
+2 5
+3 5
+[b]Output:[/b]
+1
+[b]Explanation:[/b]
+In triangle {1,2,3}, edge {1,2} has support 1 and the other two edges have support 2. Each outer triangle has two edges of support 1, so neither claims an edge. The answer is [b]1.[/b]
+[b]Sample Input[/b]
+4 5
+1 2
+1 3
+2 3
+1 4
+2 4
+[b]Sample Output[/b]
+0
+
+
+===== Total Subarray GCD Scores =====
+A workshop lines up [b]N[/b] rods, with rod [b]i[/b] having positive integer length [b]Ai[/b]. For every nonempty batch of consecutive rods, including batches of one rod, the workshop finds the largest integer piece length that divides every rod length in the batch. This is the greatest common divisor (GCD) of those lengths. The batch earns one point for each rod whose length already equals that piece length. Each such rod earns its own point, even when several rods have the same length.
+Find the total number of points earned across all batches.
+
+[b]Input Format:[/b]
+The first line contains an integer [b]N[/b], the number of rods.
+The second line contains [b]N[/b] space-separated integers [b]A1[/b], [b]A2[/b], ..., [b]AN[/b], the rod lengths in order.
+[b]The input format will be read from the STDIN by the candidate.[/b]
+
+[b]Output Format:[/b]
+Print one integer giving the total number of points earned across all batches.
+[b]The output will be matched to the candidate&#39;s output printed on the STDOUT.[/b]
+
+[b]Constraints:[/b][ul][li]1 &le; [b]N[/b] &le; 200,000[/li][li]1 &le; [b]Ai[/b] &le; 10[sup]8[/sup] for every [b]i[/b] with 1 &le; [b]i[/b] &le; [b]N[/b][/li][li]The total number of points fits in a signed 64-bit integer.[/li][/ul]
+[b]Example:[/b]
+[b]Input:[/b]
+4
+2 4 2 6
+[b]Output:[/b]
+12
+[b]Explanation:[/b]
+Each of the four one-rod batches earns 1 point. Each of the three two-rod batches has piece length 2 and earns 1 point. The two three-rod batches and the full batch also have piece length 2. The batches [2, 4, 2], [4, 2, 6], and [2, 4, 2, 6] earn 2, 1, and 2 points, respectively. The workshop earns 4 + 3 + 2 + 1 + 2 = [b]12[/b] points in total.
+[b]Sample Input[/b]
+3
+6 10 15
+[b]Sample Output[/b]
+3
+
+
+
+===== Two Turns at Distance K =====
+You are given an undirected tree whose vertices have distinct labels 1 through [b]N[/b]. On the unique path between two vertices, an internal vertex is a turn if its label is greater than both neighboring labels on the path or smaller than both. The endpoints are never turns.
+Count the unordered pairs of distinct vertices whose path contains exactly [b]K[/b] edges and exactly two turns. Reading the path in either direction gives the same turn count.
+[b]Note:[/b][ul][li]A line [b]u[/b] [b]v[/b] specifies one undirected edge. A line RUN [b]a[/b] [b]b[/b] (1 &le; [b]a[/b] &lt; [b]b[/b] &le; [b]N[/b]) specifies the edges between consecutive labels from [b]a[/b] through [b]b[/b]. For example, RUN 4 7 specifies the edges 4 5, 5 6, and 6 7.[/li][/ul]
+[b]Input Format:[/b]
+The first line contains two integers [b]N[/b] and [b]K[/b].
+The remaining lines describe the tree in the two edge formats defined in the Note. Together they specify exactly [b]N[/b]&minus;1 edges.
+[b]The input format will be read from the STDIN by the candidate.[/b]
+
+[b]Output Format:[/b]
+Print one integer giving the number of qualifying unordered pairs.
+[b]The output will be matched to the candidate&#39;s output printed on the STDOUT.[/b]
+
+[b]Constraints:[/b][ul][li]1 &le; [b]N[/b] &le; 200000[/li][li]0 &le; [b]K[/b] &le; [b]N[/b]&minus;1[/li][li]1 &le; [b]u[/b], [b]v[/b] &le; [b]N[/b][/li][li]The edges form a tree.[/li][/ul]
+[b]Example:[/b]
+[b]Input:[/b]
+5 3
+1 4
+4 2
+2 3
+3 5
+[b]Output:[/b]
+1
+[b]Explanation:[/b]
+The path 1&ndash;4&ndash;2&ndash;3 turns at 4 and 2. The other three-edge path, 4&ndash;2&ndash;3&ndash;5, turns only at 2. The answer is [b]1.[/b]
+[b]Sample Input[/b]
+6 3
+4 1
+4 2
+4 5
+1 3
+2 6
+[b]Sample Output[/b]
+2
+
+
+===== Zero-Sum Subarrays with Matching Ends =====
+An energy meter records one signed reading per minute. The [b]N[/b] readings are stored in order in array [b]A[/b].
+Count the nonempty stretches of consecutive minutes that meet all three requirements.[ul][li]The readings include exactly [b]K[/b] different values.[/li][li]The first and last readings are equal.[/li][li]The readings add up to zero.[/li][/ul]
+Each stretch is a subarray of [b]A[/b]. Count stretches separately if their start or end minutes differ.
+
+[b]Input Format:[/b]
+The first line contains two space-separated integers [b]N[/b] and [b]K[/b].
+The second line contains [b]N[/b] space-separated integers [b]A[1][/b], [b]A[2][/b], ..., [b]A[N][/b].
+[b]The input format will be read from the STDIN by the candidate.[/b]
+
+[b]Output Format:[/b]
+Print one integer giving the number of qualifying subarrays.
+[b]The output will be matched to the candidate&#39;s output printed on the STDOUT.[/b]
+
+[b]Constraints:[/b][ul][li]1 &le; [b]K[/b] &le; [b]N[/b] &le; 2 * 10[sup]5[/sup][/li][li]&minus;10[sup]9[/sup] &le; [b]A&#91;i&#93;[/b] &le; 10[sup]9[/sup] for 1 &le; [b]i[/b] &le; [b]N[/b][/li][/ul]
+[b]Example:[/b]
+[b]Input:[/b]
+6 2
+1 -2 1 -2 1 0
+[b]Output:[/b]
+2
+[b]Explanation:[/b]
+The qualifying subarrays are A[1..3] and A[3..5]. Each is [1, -2, 1], with two distinct values, equal endpoints, and a sum of zero.
+[b]Sample Input[/b]
+4 1
+0 0 4 0
+[b]Sample Output[/b]
+4
+
+
+
+
+
