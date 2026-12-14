@@ -1,0 +1,58 @@
+===== Peak Triplets in a Sum Range =====
+A monitoring system logs [b]N[/b] sensor readings in an array [b]A[/b]. Count the index triplets ([b]i[/b], [b]j[/b], [b]k[/b]) with 1 &le; [b]i[/b] &lt; [b]j[/b] &lt; [b]k[/b] &le; [b]N[/b] for which the middle reading exceeds both others and the three readings sum to a value from [b]L[/b] to [b]R[/b], inclusive.
+
+[b]Input Format:[/b]
+The first line contains three space-separated integers [b]N[/b], [b]L[/b] and [b]R[/b].
+The second line contains [b]N[/b] space-separated integers [b]A[1][/b], [b]A[2][/b], ..., [b]A[N][/b].
+[b]The input format will be read from the STDIN by the candidate.[/b]
+
+[b]Output Format:[/b]
+Print one integer giving the number of qualifying triplets.
+[b]The output will be matched to the candidate&#39;s output printed on the STDOUT.[/b]
+
+[b]Constraints:[/b][ul][li]1 &le; [b]N[/b] &le; 5000[/li][li]&minus;10[sup]9[/sup] &le; [b]A&#91;i&#93;[/b] &le; 10[sup]9[/sup] for every 1 &le; [b]i[/b] &le; [b]N[/b][/li][li]&minus;3 * 10[sup]9[/sup] &le; [b]L[/b] &le; [b]R[/b] &le; 3 * 10[sup]9[/sup][/li][/ul]
+[b]Example:[/b]
+[b]Input:[/b]
+5 8 10
+1 5 2 4 3
+[b]Output:[/b]
+5
+[b]Explanation:[/b]
+With 1-based indices, the qualifying triplets with middle index 2 are (1, 2, 3), (1, 2, 4), and (1, 2, 5), with sums 8, 10, and 9. The qualifying triplets with middle index 4 are (1, 4, 5) and (3, 4, 5), with sums 8 and 9. Index 3 cannot be a strict peak because every value to its right is greater than 2. There are [b]5[/b] qualifying triplets.
+[b]Sample Input[/b]
+4 6 7
+1 3 3 2
+[b]Sample Output[/b]
+2
+
+
+===== Mutual Routes with Odd Drop Counts =====
+The vertices of a directed graph have distinct labels 1 through [b]N[/b]. A drop is a step along an edge from a larger label to a smaller label. A walk follows directed edges and may repeat vertices and edges. Count drops with multiplicity, including every time the walk traverses the same drop.
+Count the unordered pairs of distinct vertices {[b]u[/b], [b]v[/b]} satisfying both conditions:[ol][li]There is a directed walk from [b]u[/b] to [b]v[/b] and a directed walk from [b]v[/b] to [b]u[/b].[/li][li]Every directed walk from [b]u[/b] to [b]v[/b] and every directed walk from [b]v[/b] to [b]u[/b] has an odd number of drops.[/li][/ol]
+
+[b]Input Format:[/b]
+The first line contains two integers [b]N[/b] and [b]M[/b], the numbers of vertices and directed edges.
+Each of the next [b]M[/b] lines contains two integers [b]u[/b] and [b]v[/b], denoting a directed edge from [b]u[/b] to [b]v[/b]. Self-loops and repeated edges are allowed.
+[b]The input format will be read from the STDIN by the candidate.[/b]
+
+[b]Output Format:[/b]
+Print one integer giving the number of qualifying unordered pairs.
+[b]The output will be matched to the candidate&#39;s output printed on the STDOUT.[/b]
+
+[b]Constraints:[/b][ul][li]1 &le; [b]N[/b] &le; 200000[/li][li]0 &le; [b]M[/b] &le; 400000[/li][li]1 &le; [b]u[/b], [b]v[/b] &le; [b]N[/b][/li][/ul]
+[b]Example:[/b]
+[b]Input:[/b]
+3 3
+1 3
+3 2
+2 1
+[b]Output:[/b]
+2
+[b]Explanation:[/b]
+Each full lap has two drops. The walks 2&rarr;1 and 1&rarr;3&rarr;2 each have one drop, as do 3&rarr;2 and 2&rarr;1&rarr;3. Extra laps preserve parity. The pairs {1,2} and {2,3} qualify, so the answer is [b]2.[/b]
+[b]Sample Input[/b]
+2 2
+1 2
+2 1
+[b]Sample Output[/b]
+0
